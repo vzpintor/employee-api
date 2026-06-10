@@ -2,6 +2,7 @@ package com.example.employee.infrastructure.exception;
 
 import com.example.employee.domain.exception.EmployeeNotFoundException;
 import io.quarkus.runtime.annotations.RegisterForReflection;
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.Response;
 import org.jboss.resteasy.reactive.RestResponse;
 import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
@@ -24,6 +25,17 @@ public class GlobalExceptionMapper {
                 LocalDateTime.now()
         );
         return RestResponse.status(Response.Status.NOT_FOUND, error);
+    }
+
+    @ServerExceptionMapper
+    public Response mapWebApplicationException(WebApplicationException ex) {
+        int status = ex.getResponse() != null ? ex.getResponse().getStatus() : Response.Status.INTERNAL_SERVER_ERROR.getStatusCode();
+        String message = ex.getMessage() != null && !ex.getMessage().isBlank()
+                ? ex.getMessage()
+                : "HTTP " + status;
+
+        ErrorResponse error = new ErrorResponse(message, status, LocalDateTime.now());
+        return Response.status(status).entity(error).build();
     }
 
     @ServerExceptionMapper

@@ -27,7 +27,10 @@ quarkus:
         roles: roles.properties
         plain-text: true
   smallrye-openapi:
+    path: /q/openapi
+  swagger-ui:
     path: /swagger
+    always-include: true
   health:
     openapi:
       enabled: true
