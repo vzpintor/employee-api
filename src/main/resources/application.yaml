@@ -1,0 +1,41 @@
+quarkus:
+  datasource:
+    db-kind: mysql
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:password}
+    jdbc:
+      url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:employee_db}
+  hibernate-orm:
+    database:
+      generation: update
+    log:
+      sql: true
+  http:
+    port: 8080
+    auth:
+      basic: true
+    cors:
+      ~: true
+      origins: "*"
+      methods: GET,POST,PUT,DELETE,OPTIONS
+      headers: Content-Type,Authorization
+  security:
+    users:
+      file:
+        enabled: true
+        users: users.properties
+        roles: roles.properties
+        plain-text: true
+  smallrye-openapi:
+    path: /swagger
+  health:
+    openapi:
+      enabled: true
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.example.employee: DEBUG
+  console:
+    format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
